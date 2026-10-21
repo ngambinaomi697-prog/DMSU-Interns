@@ -26,4 +26,6 @@
 # Stuck? Look at HINTS.md, then ask your partner.
 
 print("Hello, MLW!")
+print("My name is Edmond Trevor Chinyamu")
+print("I am learning python")
 # Your code below
