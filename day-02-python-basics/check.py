@@ -554,7 +554,29 @@ def check(number, verbose=False):
 
 # --- The two ways to use check.py ------------------------------------------
 
+def current_branch():
+    try:
+        done = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                              cwd=HERE, capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def warn_if_on_main():
+    if current_branch() not in ("main", "master"):
+        return
+    print("WARNING: you're on the main branch!")
+    print("Your work belongs on your own branch. Switch to it before you commit:")
+    print()
+    print("    git switch YOUR-NAME")
+    print()
+    print("(Type your own branch name. Step 4 of the guide explains it.)")
+    print()
+
+
 def check_one(number):
+    warn_if_on_main()
     name = EXERCISES[number]["file"]
     title = f"Checking exercise {number} ({name})"
     print(title)
@@ -575,6 +597,7 @@ def check_one(number):
 
 
 def check_all():
+    warn_if_on_main()
     print("Day 2 exercises")
     print("===============")
     print()

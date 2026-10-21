@@ -1,40 +1,48 @@
-# Python crash course
+# DMSU Interns
 
 **MLW Software Development · Intern programme**
 
-Welcome! This repository is where your Python work lives. Each day has its own folder, with a guide to follow, exercises to do, and a checker that tells you whether your answers work.
+Welcome! This is our team repository. I put your tasks here, and you push your work back here, each of you on your own **branch**. Each day has its own folder, with a guide to follow, exercises to do, and a checker that tells you whether your answers work.
 
 ## Start here
 
-**First time here?** Open the [Day 2 guide](day-02-python-basics/README.md) and start at Part 1. It shows you how to install Python, make your own copy of this repository (a **fork**), and download it to your laptop.
+**First time here?** Open the [Day 2 guide](day-02-python-basics/README.md) and start at Part 1. It shows you how to install Python, download this repository, and make your own branch.
 
 ## The days
 
 | Day | Folder | What you'll learn |
 |---|---|---|
-| Day 2 | [day-02-python-basics](day-02-python-basics/README.md) | Installing Python, `print`, variables, text, `input`, `if`, `for` and `while` loops, lists and functions |
+| Day 1 | The PDF guide I sent you | VS Code, Git, GitHub and the terminal |
+| Day 2 | [day-02-python-basics](day-02-python-basics/README.md) | Python crash course, part 1: installing Python, `print`, variables, text, `input`, `if`, `for` and `while` loops, lists and functions |
 
 New days will appear here as I add them.
 
-## How it works, every day
+## How it works
 
 ```text
-   My repository on GitHub          (I put the tasks here)
-             |
-             |  Fork (once)
-             v
-   Your fork on GitHub  <----+      (your copy, with your work in it)
-             |               |
-             |  Clone (once) |  Push (after every exercise)
-             v               |
-   Your laptop  -------------+      (you write code here, and commit it)
+   DMSU-Interns on GitHub (one repository for the whole team)
+     |
+     +-- main        my tasks. Only I change this one.
+     +-- chikondi    Chikondi's answers
+     +-- thoko       Thoko's answers
+     +-- your-name   your answers   <-- the only branch you ever work on
 ```
 
-**At the start of each day,** get the newest work:
+The `main` branch has the tasks. Your answers go on your own branch, named after you. I can see everyone's branch, but you only ever work on yours.
 
-1. Make sure all your work from the day before is pushed: `git status` should say `nothing to commit` and `up to date`.
-2. On your fork's page on GitHub, click **Sync fork**, then **Update branch**.
-3. In the terminal: `cd ~/code/python-crash-course`, then `git pull`.
+**At the start of each day,** bring my new work into your branch:
+
+1. Make sure all your work from the day before is pushed: `git status` should say `nothing to commit`.
+2. Make sure you're on your own branch: the brackets at the end of the line above the `$` should show your name. If they don't, type `git switch YOUR-NAME`.
+3. Then type:
+
+```bash
+cd ~/code/DMSU-Interns
+git fetch
+git merge --no-edit origin/main
+git push
+```
+
 4. Open the new day's folder and follow its `README.md`.
 
 **For each exercise:**
@@ -52,7 +60,7 @@ git push
 
 ## A few rules
 
-- **Only change the files you're asked to change:** the exercise files, the challenge, and your own `playground.py`. If you change other files, like this README or `check.py`, GitHub may not be able to sync your fork when I add new work.
+- **Always work on your own branch, never on `main`.** Check the brackets in the terminal before you commit.
+- **Only change the files you're asked to change:** the exercise files, the challenge, and your own `playground.py`. If you change other files, like this README or `check.py`, Git may not be able to mix in my new work later.
 - **Don't rename or move the exercise files.** `check.py` looks for them by name.
-- **Push your work before you click Sync fork.**
 - **Stuck for 20 minutes?** Look at the day's `HINTS.md`, then ask your partner, then the group.

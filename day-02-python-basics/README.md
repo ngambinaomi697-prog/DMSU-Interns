@@ -29,7 +29,7 @@
 - [Quick reference](#quick-reference)
 - [If something goes wrong](#if-something-goes-wrong)
 
-Wherever you see **YOUR-USERNAME** in this guide, type your own GitHub username instead.
+Wherever you see **YOUR-USERNAME** in this guide, type your own GitHub username instead. Wherever you see **YOUR-NAME**, type your branch name (Step 4 explains what that is).
 
 ---
 
@@ -40,28 +40,35 @@ Wherever you see **YOUR-USERNAME** in this guide, type your own GitHub username 
 By the end of the day you will have:
 
 - installed Python on your laptop
-- made your own copy of this course on GitHub (a **fork**) and downloaded it to your laptop
+- joined our team repository on GitHub, **DMSU-Interns**, and made your own **branch** in it
 - written **nine small Python programs**, each one checked automatically
 - pushed every one of them to GitHub, so I can see your work
 
 ### How you'll get your work, and how you'll hand it in
 
+We all share one repository on GitHub, called **DMSU-Interns**. I've invited each of you to it as a **collaborator**, which means you're allowed to push to it. It's **private**, so only the people I've invited can see it.
+
+Inside it, everybody's work is kept apart using **branches**. A branch is a separate line of work inside the same repository:
+
 ```text
-   My repository on GitHub                       (I put the tasks here)
-             |
-             |  1. FORK: GitHub makes a copy that belongs to you
-             v
-   Your fork on GitHub  <---------------+        (your own copy, with your name on it)
-             |                          |
-             |  2. CLONE: download it   |  4. PUSH: send your work back up
-             v                          |
-   Your laptop  ------------------------+
-      3. you write code, and COMMIT it
+   DMSU-Interns on GitHub (one repository for the whole team)
+     |
+     +-- main        my tasks. Only I change this one.
+     +-- chikondi    Chikondi's answers
+     +-- thoko       Thoko's answers
+     +-- your-name   your answers   <-- the only branch you ever work on
 ```
 
-Think of it like a worksheet at school. My repository is the pile of worksheets at the front of the class. **Forking** is taking a copy with your name on it. **Cloning** is putting that copy on your desk (your laptop). **Committing and pushing** is handing it back in. I can see everyone's copy, but you can only write on your own.
+Think of it like a shared exercise book. The `main` branch is the page with my questions on it. Each of you gets your own page, your branch, where you write your answers. Everybody's page is in the same book, so I can read all of them, but you only ever write on yours.
 
-You already know steps 2, 3 and 4 from Monday. Step 1 is the only new one.
+Here's how it works:
+
+1. **Accept** my invitation to the repository (once).
+2. **Clone** it, to download it to your laptop (once).
+3. **Make your branch**, your own page, named after you (once).
+4. **Commit and push** your work to your branch (after every exercise).
+
+You already know cloning, committing and pushing from Monday. Branches are the only new thing, and Step 4 walks you through them.
 
 ### The rules from Monday still apply
 
@@ -80,7 +87,7 @@ And three new ones for today:
 | When | What you'll do | Roughly |
 |---|---|---|
 | Start of the day | Quick catch-up as a group, and find your partner | 15 minutes |
-| Part 1 | Install Python, fork and clone the course, meet Python (Steps 1 to 6) | 1 to 1½ hours |
+| Part 1 | Install Python, join the team repository, meet Python (Steps 1 to 6) | 1 to 1½ hours |
 | Part 2 | Your first programs: print, variables, text, input (Exercises 1 to 4) | About 1½ hours |
 | Part 3 | Decisions and loops: if, for, lists, while (Exercises 5 to 8) | About 2 hours |
 | Part 4 | Functions (Exercise 9) | About 45 minutes |
@@ -144,33 +151,30 @@ If VS Code pops up a message asking you to **select an interpreter**, or to **cr
 
 > ✓ **You'll know it worked when** the **File** menu shows a tick next to **Auto Save**, and **Python** by Microsoft is listed under **Installed** in the Extensions panel.
 
-### Step 3: Fork my repository
+### Step 3: Accept your invitation
 
-A **fork** is your own copy of someone else's repository, on GitHub. My repository has the tasks in it. Your fork will have your work in it.
+I've invited you to the **DMSU-Interns** repository on GitHub. You need to accept the invitation before you can use it.
 
-1. Open the link I sent you to my repository. It ends in `/python-crash-course`. (You might be reading this guide there right now!)
-2. Make sure you're signed in to GitHub. You should see your profile picture at the top right.
-3. Near the top right of the page, click **Fork**.
-4. GitHub shows a page called **Create a new fork**. Leave everything as it is:
-   - **Owner** should be your username
-   - **Repository name** should be `python-crash-course`
-   - **Copy the `main` branch only** should be ticked
-5. Click the green **Create fork** button and wait a few seconds.
+1. Look in the email inbox you used for GitHub. You should have an email from GitHub saying that **samiemphamba has invited you to collaborate** on **samiemphamba/DMSU-Interns**. Click **View invitation** in the email.
+   - Can't find the email? Check your spam folder. Or, while you're signed in to GitHub, go straight to **github.com/samiemphamba/DMSU-Interns/invitations**
+2. Click the green **Accept invitation** button.
 
-> ✓ **You'll know it worked when** the top left of the page says **YOUR-USERNAME / python-crash-course**, and underneath it, in small letters, it says **forked from** followed by my username. This is your fork. Bookmark this page, because you'll use it every day.
+> ✓ **You'll know it worked when** you can open **github.com/samiemphamba/DMSU-Interns** and see the files, including the `day-02-python-basics` folder. Bookmark this page, because you'll use it every day.
 
-### Step 4: Clone your fork
+If GitHub says **404** or **This is not the web page you are looking for**, you're either not signed in, or you haven't accepted the invitation yet. Invitations run out after 7 days, so if yours has expired, ask me to send a new one.
 
-Now download your fork to your laptop. This is just like Step 8 on Monday.
+### Step 4: Clone the repository and make your branch
 
-1. On **your fork's** page (the one that says **YOUR-USERNAME / python-crash-course**), click the green **Code** button and copy the **HTTPS** link. Check that it has **your** username in it, not mine.
-2. In the VS Code terminal, type these one at a time, pressing Enter after each one:
+First, pick your **branch name**. Use your first name, all in lowercase, with no spaces. For example, Chikondi would use `chikondi`. In the commands below, type your branch name wherever you see **YOUR-NAME**.
+
+In the VS Code terminal, type these one at a time, pressing Enter after each one:
 
 ```bash
 cd ~/code
-git clone https://github.com/YOUR-USERNAME/python-crash-course.git
-cd python-crash-course
-git remote -v
+git clone https://github.com/samiemphamba/DMSU-Interns.git
+cd DMSU-Interns
+git switch -c YOUR-NAME
+git push -u origin YOUR-NAME
 ```
 
 Here's what each one does:
@@ -178,21 +182,26 @@ Here's what each one does:
 | Command | What it does |
 |---|---|
 | `cd ~/code` | Goes into the `code` folder you made on Monday. If it says `No such file or directory`, make the folder first with `mkdir ~/code`, then try again. |
-| `git clone ...` | Downloads your fork into a new folder called `python-crash-course`. |
-| `cd python-crash-course` | Goes into that new folder. |
-| `git remote -v` | Shows where `git push` will send your work. This is a safety check. |
+| `git clone ...` | Downloads the repository into a new folder called `DMSU-Interns`. This is just like Step 8 on Monday. If a window pops up asking you to sign in, choose **Sign in with your browser**. |
+| `cd DMSU-Interns` | Goes into that new folder. |
+| `git switch -c YOUR-NAME` | Makes your own branch, and switches to it. The `-c` means "create". |
+| `git push -u origin YOUR-NAME` | Puts your new branch on GitHub. The `-u` tells Git to remember where your branch lives on GitHub, so from now on a plain `git push` is all you need. |
 
-The last command should print two lines like these, **with your own username**:
+Now look at the line just above where you type. At the end of it, in brackets, Git Bash always shows which branch you're on. It should show **your name**, not `main`. For Chikondi, it would look like this:
 
 ```text
-origin  https://github.com/YOUR-USERNAME/python-crash-course.git (fetch)
-origin  https://github.com/YOUR-USERNAME/python-crash-course.git (push)
+~/code/DMSU-Interns (chikondi)
+$
 ```
 
-> [!WARNING]
-> If those lines show **my** username instead of yours, you cloned my repository rather than your fork, and you won't be able to push. Look up "git remote -v shows my supervisor's username" in [Git and GitHub](#git-and-github) to fix it. It only takes one command.
+VS Code shows your branch too, at the bottom left of the window.
 
-3. Now open the folder in VS Code:
+> ✓ **You'll know it worked when** the brackets show your branch name, and the `git push -u` command finished with a line like `branch 'chikondi' set up to track 'origin/chikondi'`.
+
+> [!WARNING]
+> **Always check the brackets before you commit.** Your work must go on your branch, never on `main`. If the brackets ever say `(main)`, type `git switch YOUR-NAME` to get back onto your branch. (There's no `-c` this time, because your branch already exists.) `check.py` will also warn you if you're on `main`.
+
+Now open the folder in VS Code:
 
 ```bash
 code .
@@ -200,7 +209,7 @@ code .
 
 A new VS Code window opens. **Do the rest of the day in this new window.** You can close the old one.
 
-4. In the new window, open a terminal (**Terminal → New Terminal**) and go into today's folder:
+In the new window, open a terminal (**Terminal → New Terminal**) and go into today's folder:
 
 ```bash
 cd day-02-python-basics
@@ -255,7 +264,7 @@ The REPL is great for quick experiments, but it forgets everything when you clos
 
 Every exercise today comes with an automatic checker called `check.py`. It runs your program, looks at what it prints, and tells you whether it's right. If it isn't right, it tries to tell you why. Let's make sure it works.
 
-Make sure you're still in the `day-02-python-basics` folder. The terminal shows where you are, just above the `$`. It should end in `python-crash-course/day-02-python-basics (main)`. Then type:
+Make sure you're still in the `day-02-python-basics` folder. The terminal shows where you are, just above the `$`. It should end in `DMSU-Interns/day-02-python-basics`, followed by your branch name in brackets. Then type:
 
 ```bash
 python check.py
@@ -316,7 +325,8 @@ Remember the parcel from Monday: `git add` puts your change in the box, `git com
 
 A few handy things:
 
-- **Stay in the right folder.** All of today's commands must be typed while you're in the `day-02-python-basics` folder. If you open a new terminal, it starts in `python-crash-course`, so type `cd day-02-python-basics` again.
+- **Stay in the right folder.** All of today's commands must be typed while you're in the `day-02-python-basics` folder. If you open a new terminal, it starts in `DMSU-Interns`, so type `cd day-02-python-basics` again.
+- **Stay on your branch.** The brackets at the end of the line above the `$` should always show your name, not `main`.
 - **The Up arrow** brings back the last command you typed. Press it a few times to go further back. That saves a lot of typing when you run the same program again and again.
 - **Ctrl+C** stops a program that's stuck. Click in the terminal first.
 
@@ -596,7 +606,9 @@ Notice the space at the end of `"What is your name? "`. Without it, the answer w
 
 ### Halfway check: look at your work on GitHub
 
-Go to your fork on GitHub (**github.com/YOUR-USERNAME/python-crash-course**) and click the `day-02-python-basics` folder. Next to each exercise file you've finished, you'll see the commit message, like "Finish exercise 3". Click **Commits** (near the top right, with a clock icon) to see the list of everything you've pushed.
+Go to **github.com/samiemphamba/DMSU-Interns**. At first, GitHub shows you the `main` branch, which only has my original files, without your answers. That's normal!
+
+To see your work, click the button just above the list of files that says **main** (it has a little branch icon next to it), and choose **your branch name** from the list. Then click the `day-02-python-basics` folder. Next to each exercise you've finished, you'll see your commit message, like "Finish exercise 3". Click **Commits** (near the top right, with a clock icon) to see the list of everything you've pushed.
 
 You can also see your commits in the terminal:
 
@@ -954,15 +966,16 @@ Git always works on the repository of the folder you're in. That's why you had t
 Go back to the course folder and run two last checks:
 
 ```bash
-cd ~/code/python-crash-course/day-02-python-basics
+cd ~/code/DMSU-Interns/day-02-python-basics
 python check.py
 git status
 ```
 
-`git status` should end like this:
+`git status` should look like this, with your own branch name:
 
 ```text
-Your branch is up to date with 'origin/main'.
+On branch chikondi
+Your branch is up to date with 'origin/chikondi'.
 
 nothing to commit, working tree clean
 ```
@@ -971,17 +984,19 @@ If it doesn't:
 
 | `git status` says | It means | Do this |
 |---|---|---|
+| `On branch main` | You're on the wrong branch | Look up "The brackets in the terminal show (main)" in [Git and GitHub](#git-and-github) |
 | `Changes not staged for commit` or `Untracked files`, with file names in red | You changed files but didn't commit them | `git add` each file, then `git commit -m "..."` and `git push` |
-| `Your branch is ahead of 'origin/main' by 2 commits` | You committed, but didn't push | `git push` |
+| `Your branch is ahead of 'origin/chikondi' by 2 commits` | You committed, but didn't push | `git push` |
 
 ### 3. Go through the checklist
 
 If you can tick everything here, you've had a great day:
 
 - [ ] `python --version` prints a version number starting with `Python 3`
-- [ ] I forked the course, cloned **my fork**, and `git remote -v` shows **my** username
+- [ ] I accepted the invitation, cloned **DMSU-Interns**, and made my own branch
+- [ ] The brackets in the terminal show **my branch name**, not `main`
 - [ ] `python check.py` shows **PASS** for exercises 1 to 8 (and 9, if you got that far)
-- [ ] I can see my commits on my fork on GitHub, one for each exercise
+- [ ] When I choose my branch on GitHub, I can see my commits, one for each exercise
 - [ ] `git status` says `nothing to commit, working tree clean`
 - [ ] I added Day 2 to my learning log and pushed it
 
@@ -1005,23 +1020,29 @@ git push
 
 ## Tomorrow: getting new work
 
-When I add the next part of the course to my repository, your fork doesn't get it automatically. Here's how to bring it in. You'll do this at the start of every day:
+When I add new work, I put it on the `main` branch. Your branch doesn't get it automatically, so you bring it in yourself. You'll do this at the start of every day:
 
-1. **Push all your work first.** Run `git status` and make sure it says `nothing to commit` and `up to date`.
-2. On **your fork's** page on GitHub, click **Sync fork** (just above the file list), then click **Update branch**.
-3. In the terminal:
+1. **Make sure all your work is pushed.** Run `git status` and check that it says `nothing to commit`.
+2. **Make sure you're on your branch.** The brackets should show your name. If they don't, type `git switch YOUR-NAME`.
+3. Download the newest work, mix it into your branch, and push the result:
 
 ```bash
-cd ~/code/python-crash-course
-git pull
+cd ~/code/DMSU-Interns
+git fetch
+git merge --no-edit origin/main
+git push
 ```
 
-`git pull` is the opposite of `git push`: it downloads the newest commits from GitHub to your laptop.
+| Command | What it does |
+|---|---|
+| `git fetch` | Downloads the latest news from GitHub, including my new commits on `main`. It doesn't change any of your files yet. |
+| `git merge --no-edit origin/main` | Mixes the new work from `main` into your branch. `--no-edit` stops Git from opening an editor to ask you for a message. |
+| `git push` | Sends the result up to your branch on GitHub. |
 
-> ✓ **You'll know it worked when** a new folder for the new day appears in VS Code.
+> ✓ **You'll know it worked when** a folder for the new day appears in VS Code, and all your own work is still there.
 
 > [!NOTE]
-> Please don't edit files that you weren't asked to change, like this README or `check.py`. If I update one of them later, and you've changed it too, GitHub can't sync your fork automatically.
+> Please don't edit files that you weren't asked to change, like this README or `check.py`. If I update one of them later and you've changed it too, Git can't mix the two changes together by itself. That's called a **merge conflict**. If `git merge` ever says `CONFLICT`, type `git merge --abort` to undo it, and tell me.
 
 ---
 
@@ -1065,12 +1086,16 @@ git pull
 | `python check.py 4` | Checks exercise 4 and explains any problems |
 | `cd day-02-python-basics` | Goes into today's folder |
 | `git clone URL` | Downloads a repository from GitHub |
-| `git remote -v` | Shows where `git push` sends your work |
-| `git status` | Shows what has changed. Use it often! |
+| `git switch -c YOUR-NAME` | Makes a new branch and switches to it (only once) |
+| `git switch YOUR-NAME` | Switches to a branch that already exists |
+| `git branch` | Lists your branches. The one with a `*` is the one you're on. |
+| `git status` | Shows which branch you're on and what has changed. Use it often! |
 | `git add file.py` | Puts a change in the box, ready to commit |
 | `git commit -m "message"` | Saves a snapshot with a message |
+| `git push -u origin YOUR-NAME` | Puts a new branch on GitHub (only once) |
 | `git push` | Sends your commits to GitHub |
-| `git pull` | Gets the newest commits from GitHub |
+| `git fetch` | Downloads the latest news from GitHub, without changing your files |
+| `git merge --no-edit origin/main` | Mixes my new work from `main` into your branch |
 | `git log --oneline` | Lists your commits. Press `q` to leave it. |
 
 Keyboard shortcuts: **Up arrow** brings back the last command, **Tab** finishes a file or folder name for you, **Ctrl+C** stops a program that's running, and **Ctrl+Shift+X** opens Extensions in VS Code.
@@ -1097,33 +1122,40 @@ Something will go wrong today. That's completely normal. Before anything else, *
 
 If you can't get Python onto your laptop, you can do the whole day in your web browser with **GitHub Codespaces**. It gives you VS Code, a terminal, Git and Python, all ready to go.
 
-1. Do Step 3 (fork the course) as normal.
-2. On **your fork's** page, click the green **Code** button, click the **Codespaces** tab, then **Create codespace on main**.
-3. Wait a minute or two. A version of VS Code opens in your browser, with a terminal at the bottom, already inside your fork. You don't need to clone anything.
-4. In the terminal, type `cd day-02-python-basics`, and carry on from Step 5. Everything works the same, including `git push`.
-5. For your learning log, open `LEARNING-LOG.md` on GitHub, click the **pencil** icon to edit it, and click **Commit changes** when you've finished.
-6. **At the end of the day, stop your codespace.** Go to **github.com/codespaces**, click the **...** next to your codespace and choose **Stop codespace**. It's free up to a monthly limit, so don't leave it running.
+1. Do Step 3 (accept the invitation) as normal.
+2. On **github.com/samiemphamba/DMSU-Interns**, click the green **Code** button, click the **Codespaces** tab, then **Create codespace on main**.
+3. Wait a minute or two. A version of VS Code opens in your browser, with a terminal at the bottom, already inside the repository. You don't need to clone anything.
+4. In the terminal, make your branch and put it on GitHub, just like in Step 4: type `git switch -c YOUR-NAME`, then `git push -u origin YOUR-NAME`. (If you already made your branch on a laptop, type `git fetch` and then `git switch YOUR-NAME` instead.)
+5. Type `cd day-02-python-basics`, and carry on from Step 5. Everything works the same, including `git push`.
+6. For your learning log, open `LEARNING-LOG.md` on GitHub, click the **pencil** icon to edit it, and click **Commit changes** when you've finished.
+7. **At the end of the day, stop your codespace.** Go to **github.com/codespaces**, click the **...** next to your codespace and choose **Stop codespace**. It's free up to a monthly limit, so don't leave it running.
 
 ### Git and GitHub
 
 | What's happening | What to try |
 |---|---|
-| `git remote -v` shows my username instead of yours | You cloned my repository, not your fork. Fix it with this one command (use your own username): `git remote set-url origin https://github.com/YOUR-USERNAME/python-crash-course.git`. Then run `git remote -v` again to check. |
-| `git push` says `Permission denied` or `403` | The same problem as the row above. Fix it the same way, then `git push` again. |
-| `git push` says `rejected` and `fetch first` | GitHub has commits that your laptop doesn't have, for example because you clicked **Sync fork**. Run `git pull`, then `git push` again. |
-| `git pull` opens an editor with a message about a merge | That's fine. Git is asking you to confirm. If it's a VS Code tab, close the tab. If the screen is full of `~` signs, press `Esc`, type `:wq` and press Enter. |
-| `fatal: not a git repository` | You're in the wrong folder. Type `cd ~/code/python-crash-course/day-02-python-basics` and try again. |
+| `git clone` says `Repository not found` | You haven't accepted the invitation yet (Step 3), or you signed in with a different GitHub account. Accept the invitation and try again. Also check that the link is exactly `https://github.com/samiemphamba/DMSU-Interns.git` |
+| `git push` says `Permission denied` or `403` | Same as the row above: check that you accepted the invitation, with the GitHub account I invited. |
+| The brackets in the terminal show `(main)` | You're on my branch, not yours. Type `git switch YOUR-NAME` |
+| You made commits while you were on `main` | **Don't push.** Type `git switch YOUR-NAME`, then `git merge main`. That copies those commits onto your branch. Then `git push`, and tell me, so I can tidy up. |
+| You pushed to `main` by mistake | Tell me straight away, and don't do anything else on `main`. I'll fix it. |
+| `git switch` says `invalid reference` or `did not match any file(s) known to git` | The branch name is spelt differently. Type `git branch -a` to see every branch, and copy the spelling exactly. |
+| `git switch -c` says `a branch named '...' already exists` | You've already made your branch. Type `git switch YOUR-NAME`, without the `-c` |
+| `git push` says `has no upstream branch` | Type `git push -u origin YOUR-NAME` instead. You only need the `-u` once. |
+| `git push` says `rejected` and `fetch first` | GitHub has commits on your branch that your laptop doesn't have, for example because you also worked in Codespaces. Type `git pull --no-rebase --no-edit`, then `git push` again. |
+| `git merge` or `git pull` says `CONFLICT` | Type `git merge --abort` to undo it, and tell me. |
+| An editor opens with a message about a merge | That's fine. Git is asking you to confirm. If it's a VS Code tab, close the tab. If the screen is full of `~` signs, press `Esc`, type `:wq` and press Enter. |
+| `fatal: not a git repository` | You're in the wrong folder. Type `cd ~/code/DMSU-Interns/day-02-python-basics` and try again. |
 | `nothing to commit` when you were expecting changes | Make sure Auto Save is on, or press `Ctrl+S`. Then run `git status` again. |
 | `git commit` opened a strange editor | You forgot the `-m "message"` part. If it opened as a VS Code tab, type a message on the first line, save and close the tab. If the screen is full of `~` signs, press `Esc`, type `:wq` and press Enter. |
 | It asks for a password, or says `Authentication failed` | Choose **Sign in with your browser** when the window pops up. If no window appears, run `git config --global credential.helper manager` and push again. |
 | `git log` filled the screen and won't go away | Press `q`. |
-| GitHub says your fork **has conflicts** when you click **Sync fork** | Don't click anything else. Tell me, and I'll help you fix it. |
 
 ### Running programs
 
 | What's happening | What to try |
 |---|---|
-| `can't open file '...ex01_hello.py': [Errno 2] No such file or directory` | You're in the wrong folder. Type `cd ~/code/python-crash-course/day-02-python-basics`, then `ls` to check that you can see the exercise files. |
+| `can't open file '...ex01_hello.py': [Errno 2] No such file or directory` | You're in the wrong folder. Type `cd ~/code/DMSU-Interns/day-02-python-basics`, then `ls` to check that you can see the exercise files. |
 | The program runs, but it does the old thing, not what you just changed | You didn't save. Turn on **File → Auto Save**, or press `Ctrl+S`. A white dot on a file's tab at the top means it isn't saved. |
 | The program is waiting and nothing happens | It's probably waiting for you to type something, because of an `input()`. Type an answer and press Enter. Or it's stuck in a loop, so press `Ctrl+C`. |
 | The terminal fills up with the same line over and over | A loop that never ends. Press `Ctrl+C` to stop it. Check what is supposed to change inside the loop, so that it can end. |
@@ -1154,6 +1186,7 @@ Remember: read the **last line** first. It tells you what went wrong. The lines 
 
 | What's happening | What to try |
 |---|---|
+| It starts with **WARNING: you're on the main branch!** | Type `git switch YOUR-NAME` before you commit anything. If you've already made commits on `main`, see [Git and GitHub](#git-and-github). |
 | It says **NOT YET**, but your output looks right to you | Look really carefully at the `Expected:` and `You have:` lines. The `^` points at the first character that's different. It's usually a space, a full stop, a capital letter, or a `!`. Computers are very fussy! |
 | It says **NOT STARTED** | Your program doesn't print anything yet. Did you write your code in the right file? Is it saved? |
 | It says **ERROR** | Your program crashed. Run `python check.py` with the exercise number to see the error message and a tip about it. |
