@@ -1,5 +1,6 @@
 public class AreaOfRectangle {
     public static void main(String[] args) {
+        
         int length = 20;
         int width = 7;
         int area = length * width;
