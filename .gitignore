@@ -1,1 +1,14 @@
+<<<<<<< HEAD
 /.vscode
+=======
+# Your private scratch file (see the Day 2 guide)
+playground.py
+
+# Files Python makes by itself
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+>>>>>>> other/naomi-Java
